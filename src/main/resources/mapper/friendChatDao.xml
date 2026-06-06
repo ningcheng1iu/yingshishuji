@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.FriendChatDao">
+
+    <select id="selectChatHistory" resultType="map">
+        SELECT * FROM friend_chat
+        WHERE (senduserid = #{userid1} AND receiveuserid = #{userid2})
+           OR (senduserid = #{userid2} AND receiveuserid = #{userid1})
+        ORDER BY addtime DESC
+            LIMIT #{limit}
+    </select>
+
+    <update id="updateReadStatus">
+        UPDATE friend_chat SET isread = 1
+        WHERE senduserid = #{senduserid} AND receiveuserid = #{receiveuserid} AND isread = 0
+    </update>
+
+    <select id="selectUnreadCount" resultType="map">
+        SELECT senduserid, COUNT(*) as count
+        FROM friend_chat
+        WHERE receiveuserid = #{userid} AND isread = 0
+        GROUP BY senduserid
+    </select>
+
+</mapper>

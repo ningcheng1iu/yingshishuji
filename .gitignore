@@ -1,0 +1,14 @@
+target/
+.idea/
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+*.class
+*.log
+
+.DS_Store
+Thumbs.db
+
+/.mvn/wrapper/maven-wrapper.jar
